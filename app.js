@@ -414,13 +414,15 @@ function setupEvents() {
   $$('.modal-backdrop').forEach(backdrop => backdrop.addEventListener('click', e => { if (e.target === backdrop) backdrop.classList.add('hidden'); }));
   $$('.filter-pill').forEach(b => b.addEventListener('click', () => { activePeriod = b.dataset.period; renderDashboard(); }));
   ['transaction-search', 'transaction-kind', 'transaction-sort'].forEach(id => $(`#${id}`).addEventListener('input', renderTransactions));
-  $('[data-column-toggle]').forEach(input => input.addEventListener('change', () => { if (input.checked) transactionColumns.push(input.value); else transactionColumns.splice(transactionColumns.indexOf(input.value), 1); applyTransactionColumns(); }));
+  $('[data-column-toggle]').forEach(input => input.addEventListener('change', () => { if (input.checked && !transactionColumns.includes(input.value)) transactionColumns.push(input.value); else if (!input.checked) transactionColumns = transactionColumns.filter(value => value !== input.value); applyTransactionColumns(); }));
   ['work-search', 'work-period'].forEach(id => $(`#${id}`).addEventListener('input', renderWorks));
   $('#profile-form').addEventListener('submit', e => { e.preventDefault(); saveProfile(); });
   $('#business-settings-form').addEventListener('submit', saveBusinessSettings); $('#profile-username').addEventListener('input', updateShareLink);
   $('#save-sharing').addEventListener('click', saveSharing); $('#copy-share').addEventListener('click', async () => { if (!$('#profile-username').value.trim()) { showToast('กรุณาตั้งชื่อผู้ใช้ก่อน'); return; } await navigator.clipboard.writeText($('#share-url').value); showToast('คัดลอกลิงก์แล้ว'); });
   $('#workspace-switcher').addEventListener('click', () => { setPage('settings'); showToast('พื้นที่ทำงานส่วนตัว · จัดการบัญชีและการตั้งค่าได้ที่นี่'); });
-  $('#user-menu').addEventListener('click', () => { setPage('settings'); showToast('เปิดการตั้งค่าบัญชีของ ' + (user?.email || 'คุณ')); });
+  $('#user-menu').addEventListener('click', () => { setPage('settings'); showToast('เปิดการตั้งค่าบัญชีแล้ว'); });
+  $('#top-avatar').addEventListener('click', () => { setPage('settings'); showToast('เปิดการตั้งค่าบัญชีแล้ว'); });
+  $('.notification-btn').addEventListener('click', () => showToast('ยังไม่มีการแจ้งเตือนใหม่'));
   $('#preview-profile').addEventListener('click', previewPublic); $('#export-csv').addEventListener('click', exportCsv);
   $('#logout').addEventListener('click', async () => { if (demoMode) { demoMode = false; user = null; profile = null; entries = []; showAuth(); } else { await supabase.auth.signOut(); user = null; profile = null; entries = []; showAuth(); } });
   $('#demo-exit').addEventListener('click', () => { demoMode = false; user = null; profile = null; entries = []; showAuth(); });
