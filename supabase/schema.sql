@@ -248,3 +248,13 @@ grant execute on function public.get_public_profile(text) to anon, authenticated
 -- Keep PostgREST access limited to the intended app tables.
 grant select, insert, update, delete on public.ledger_entries to authenticated;
 grant select, insert, update on public.profiles to authenticated;
+
+
+-- Business identity fields used on receipts and VAT invoices.
+alter table public.profiles add column if not exists business_name text not null default '';
+alter table public.profiles add column if not exists business_tax_id text not null default '';
+alter table public.profiles add column if not exists business_address text not null default '';
+alter table public.profiles add column if not exists business_branch text not null default 'สำนักงานใหญ่';
+alter table public.profiles add column if not exists business_phone text not null default '';
+alter table public.profiles add column if not exists business_email text not null default '';
+alter table public.profiles add column if not exists vat_registered boolean not null default false;
