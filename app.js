@@ -384,11 +384,22 @@ function setupAuth() {
       if (authTab === 'login') {
         const { data, error } = await supabase.auth.signInWithPassword({ email, password }); if (error) throw error; if (data.user) await loadUserData(data.user);
       } else {
-        const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { display_name: name || email.split('@')[0] } } }); if (error) throw error;
+        const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: 'https://sarawut043.github.io/freelance-ledger/', data: { display_name: name || email.split('@')[0] } } }); if (error) throw error;
         if (data.session && data.user) await loadUserData(data.user); else setAuthMessage('สมัครสมาชิกแล้ว กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชี จากนั้นกลับมาเข้าสู่ระบบ', false);
       }
     } catch (err) { setAuthMessage(err.message || 'เกิดข้อผิดพลาด กรุณาลองอีกครั้ง'); }
     finally { $('#auth-submit').disabled = false; }
+  });
+  $('#auth-resend').addEventListener('click', async () => {
+    const email = $('#auth-email').value.trim();
+    if (!email) { setAuthMessage('กรุณากรอกอีเมลที่ใช้สมัครก่อน'); return; }
+    $('#auth-resend').disabled = true;
+    try {
+      const { error } = await supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: 'https://sarawut043.github.io/freelance-ledger/' } });
+      if (error) throw error;
+      setAuthMessage('ส่งลิงก์ยืนยันฉบับใหม่แล้ว กรุณาตรวจสอบกล่องจดหมายและ Spam', false);
+    } catch (err) { setAuthMessage(err.message || 'ส่งอีเมลยืนยันไม่สำเร็จ'); }
+    finally { $('#auth-resend').disabled = false; }
   });
   $('#demo-enter').addEventListener('click', loadDemo);
 }
