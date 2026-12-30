@@ -1,4 +1,4 @@
-// Supabase project configuration
-// Publishable key is intended for browser use; never place a secret key here.
-export const SUPABASE_URL = 'https://gudojehzgqekwuxayyak.supabase.co';
-export const SUPABASE_ANON_KEY = 'sb_publishable_TYmxYKu_GW04AMx8IY5gLw_eKIMwPbx';
+// ใส่ค่า Project URL และ anon/public key จาก Supabase ของคุณ
+// ค่านี้เปิดเผยบนหน้าเว็บได้เมื่อเปิดใช้ Row Level Security ตาม schema.sql แล้วเท่านั้น
+export const SUPABASE_URL = '';
+export const SUPABASE_ANON_KEY = '';
