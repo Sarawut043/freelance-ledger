@@ -419,6 +419,8 @@ function setupEvents() {
   $('#profile-form').addEventListener('submit', e => { e.preventDefault(); saveProfile(); });
   $('#business-settings-form').addEventListener('submit', saveBusinessSettings); $('#profile-username').addEventListener('input', updateShareLink);
   $('#save-sharing').addEventListener('click', saveSharing); $('#copy-share').addEventListener('click', async () => { if (!$('#profile-username').value.trim()) { showToast('กรุณาตั้งชื่อผู้ใช้ก่อน'); return; } await navigator.clipboard.writeText($('#share-url').value); showToast('คัดลอกลิงก์แล้ว'); });
+  $('#workspace-switcher').addEventListener('click', () => { setPage('settings'); showToast('พื้นที่ทำงานส่วนตัว · จัดการบัญชีและการตั้งค่าได้ที่นี่'); });
+  $('#user-menu').addEventListener('click', () => { setPage('settings'); showToast('เปิดการตั้งค่าบัญชีของ ' + (user?.email || 'คุณ')); });
   $('#preview-profile').addEventListener('click', previewPublic); $('#export-csv').addEventListener('click', exportCsv);
   $('#logout').addEventListener('click', async () => { if (demoMode) { demoMode = false; user = null; profile = null; entries = []; showAuth(); } else { await supabase.auth.signOut(); user = null; profile = null; entries = []; showAuth(); } });
   $('#demo-exit').addEventListener('click', () => { demoMode = false; user = null; profile = null; entries = []; showAuth(); });
