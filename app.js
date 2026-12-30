@@ -162,14 +162,20 @@ function renderRecentWorks(list) {
   const works = [...list].filter(e => e.kind === 'income' && e.project_name).sort((a, b) => b.entry_date.localeCompare(a.entry_date)).slice(0, 3);
   $('#recent-works').innerHTML = works.length ? works.map(e => `<div class="mini-work"><span class="mini-work-icon">✳</span><div><b>${escapeHtml(e.project_name)}</b><small>${escapeHtml(e.client_name || 'ไม่ระบุลูกค้า')} · ${formatDate(e.entry_date)}</small></div><strong>${THB0.format(Number(e.amount))}</strong></div>`).join('') : '<div class="empty-state"><b>ยังไม่มีงานที่บันทึก</b><p>เพิ่มรายรับพร้อมชื่อโปรเจกต์</p></div>';
 }
+const transactionColumns = ['category','client'];
+function applyTransactionColumns() {
+  const enabled = new Set(transactionColumns);
+  $$('[data-column-toggle]').forEach(input => { input.checked = enabled.has(input.value); });
+  $$('[data-column]').forEach(cell => cell.classList.toggle('column-hidden', !enabled.has(cell.dataset.column)));
+}
 function transactionRow(e) {
-  return `<tr><td><div class="table-title"><span class="row-symbol ${e.kind}">${e.kind === 'income' ? '↗' : '↘'}</span><div><b>${escapeHtml(e.title)}</b><small>${e.receipt_number || 'ไม่มีเลขที่เอกสาร'}</small></div></div></td><td><span class="category-chip">${escapeHtml(e.category || 'ไม่ระบุ')}</span></td><td>${formatDate(e.entry_date)}</td><td>${escapeHtml(e.client_name || '—')}</td><td><span class="type-amount ${e.kind}">${e.kind === 'income' ? '+' : '−'}${THB0.format(Number(e.amount))}</span></td><td><div class="table-actions"><button class="table-action" data-detail="${e.id}" title="รายละเอียด">⌕</button><button class="table-action" data-receipt="${e.id}" title="ออกใบเสร็จ">▤</button><button class="table-action" data-delete="${e.id}" title="ลบรายการ">×</button></div></td></tr>`;
+  return '<tr><td><div class="table-title"><span class="row-symbol '+e.kind+'">'+(e.kind === 'income' ? '↗' : '↘')+'</span><div><b>'+escapeHtml(e.title)+'</b><small>'+formatDate(e.entry_date)+'</small></div></div></td><td data-column="category"><span class="category-chip">'+escapeHtml(e.category || 'ไม่ระบุ')+'</span></td><td data-column="client">'+escapeHtml(e.client_name || '—')+'</td><td><span class="type-amount '+e.kind+'">'+(e.kind === 'income' ? '+' : '−')+THB0.format(Number(e.amount))+'</span></td><td><div class="table-actions"><button class="table-action" data-detail="'+e.id+'" title="รายละเอียด">⌕</button><button class="table-action" data-receipt="'+e.id+'" title="ออกใบเสร็จ">▤</button>'+(e.kind === 'income' ? '<button class="table-action" data-tax="'+e.id+'" title="ออกใบกำกับภาษี">฿</button>' : '')+'<button class="table-action" data-delete="'+e.id+'" title="ลบรายการ">×</button></div></td></tr>';
 }
 function renderTransactions() {
   const search = ($('#transaction-search')?.value || '').toLowerCase(), kind = $('#transaction-kind')?.value || 'all', sort = $('#transaction-sort')?.value || 'newest';
   let list = entries.filter(e => (kind === 'all' || e.kind === kind) && [e.title, e.category, e.client_name, e.project_name, e.notes].some(s => String(s || '').toLowerCase().includes(search)));
   list.sort((a, b) => sort === 'oldest' ? a.entry_date.localeCompare(b.entry_date) : sort === 'high' ? Number(b.amount) - Number(a.amount) : sort === 'low' ? Number(a.amount) - Number(b.amount) : b.entry_date.localeCompare(a.entry_date));
-  $('#transaction-table').innerHTML = list.map(transactionRow).join(''); $('#transaction-empty').classList.toggle('hidden', list.length > 0);
+  $('#transaction-table').innerHTML = list.map(transactionRow).join(''); $('#transaction-empty').classList.toggle('hidden', list.length > 0); applyTransactionColumns();
 }
 function renderArchive() {
   const docs = entries.filter(e => e.receipt_path || e.kind === 'income');
@@ -397,6 +403,7 @@ function setupEvents() {
   $$('.modal-backdrop').forEach(backdrop => backdrop.addEventListener('click', e => { if (e.target === backdrop) backdrop.classList.add('hidden'); }));
   $$('.filter-pill').forEach(b => b.addEventListener('click', () => { activePeriod = b.dataset.period; renderDashboard(); }));
   ['transaction-search', 'transaction-kind', 'transaction-sort'].forEach(id => $(`#${id}`).addEventListener('input', renderTransactions));
+  $('[data-column-toggle]').forEach(input => input.addEventListener('change', () => { if (input.checked) transactionColumns.push(input.value); else transactionColumns.splice(transactionColumns.indexOf(input.value), 1); applyTransactionColumns(); }));
   ['work-search', 'work-period'].forEach(id => $(`#${id}`).addEventListener('input', renderWorks));
   $('#profile-form').addEventListener('submit', e => { e.preventDefault(); saveProfile(); });
   $('#business-settings-form').addEventListener('submit', saveBusinessSettings); $('#profile-username').addEventListener('input', updateShareLink);
@@ -408,6 +415,7 @@ function setupEvents() {
     const detail = e.target.closest('[data-detail]'); if (detail) { const item = entries.find(x => x.id === detail.dataset.detail); if (item) showDetail(item); }
     const receipt = e.target.closest('[data-receipt]'); if (receipt) { const item = entries.find(x => x.id === receipt.dataset.receipt); if (item) makeReceipt(item); }
     const del = e.target.closest('[data-delete]'); if (del) deleteEntry(del.dataset.delete);
+    const tax = e.target.closest('[data-tax]'); if (tax) { const item = entries.find(x => x.id === tax.dataset.tax); if (item) makeTaxInvoice(item); }
     const archive = e.target.closest('[data-archive]'); if (archive) { const item = entries.find(x => x.id === archive.dataset.archive); if (item) item.receipt_path ? openAttachedFile(item) : makeReceipt(item); }
     const goto = e.target.closest('[data-goto]'); if (goto) setPage(goto.dataset.goto);
   });
