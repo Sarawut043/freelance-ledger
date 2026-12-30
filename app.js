@@ -101,8 +101,16 @@ async function loadUserData(authUser) {
   })();
   try { return await dataLoadInProgress; } finally { dataLoadInProgress = null; }
 }
+async function ensureAuthenticated() {
+  if (demoMode) return;
+  const { data, error } = await supabase.auth.getUser();
+  if (error) throw new Error('ตรวจสอบเซสชันไม่สำเร็จ: ' + error.message);
+  if (!data?.user) throw new Error('เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้งก่อนบันทึกข้อมูล');
+  user = data.user;
+}
 async function refreshEntries() {
   if (demoMode) { saveDemo(); return; }
+  await ensureAuthenticated();
   const { data, error } = await supabase.from('ledger_entries').select('*').eq('user_id', user.id).order('entry_date', { ascending: false }).order('created_at', { ascending: false });
   if (error) throw error; entries = data || [];
 }
@@ -217,7 +225,7 @@ async function saveBusinessSettings(event) {
   if (taxId && !/^\d{13}$/.test(taxId)) { showToast('เลขประจำตัวผู้เสียภาษีต้องมี 13 หลัก'); return; }
   const updated = {...(profile||{}), business_name:$('#biz-name').value.trim(), business_tax_id:taxId, business_address:$('#biz-address').value.trim(), business_branch:$('#biz-branch').value.trim(), business_phone:$('#biz-phone').value.trim(), business_email:$('#biz-email').value.trim(), vat_registered:$('#biz-vat').checked};
   try {
-    if (!demoMode) { const {data,error}=await supabase.from('profiles').upsert({id:user.id,...updated,updated_at:new Date().toISOString()},{onConflict:'id'}).select().single(); if(error) throw error; profile=data; }
+    if (!demoMode) { await ensureAuthenticated(); const {data,error}=await supabase.from('profiles').upsert({id:user.id,...updated,updated_at:new Date().toISOString()},{onConflict:'id'}).select().single(); if(error) throw error; profile=data; }
     else { profile=updated; saveDemo(); }
     showToast('บันทึกข้อมูลผู้ออกเอกสารแล้ว');
   } catch(err) { showToast('บันทึกไม่สำเร็จ: '+err.message); }
@@ -276,6 +284,7 @@ async function saveEntry(event) {
       entry.id = uid(); entries.unshift(entry); saveDemo();
       if (file) showToast('บันทึกรายการแล้ว · โหมดตัวอย่างไม่อัปโหลดไฟล์'); else showToast('บันทึกรายการเรียบร้อย');
     } else {
+      await ensureAuthenticated();
       if (file) {
         const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, '_'); const path = `${user.id}/${Date.now()}-${safe}`;
         const { error: uploadError } = await supabase.storage.from('receipts').upload(path, file, { cacheControl: '3600', upsert: false });
@@ -303,7 +312,7 @@ async function saveProfile() {
   if (!display_name) { showToast('กรุณาระบุชื่อที่แสดง'); return; }
   const updated = { ...(profile || {}), username, display_name, bio };
   try {
-    if (!demoMode) { const { data, error } = await supabase.from('profiles').upsert({ id: user.id, ...updated, updated_at: new Date().toISOString() }, { onConflict: 'id' }).select().single(); if (error) throw error; profile = data; }
+    if (!demoMode) { await ensureAuthenticated(); const { data, error } = await supabase.from('profiles').upsert({ id: user.id, ...updated, updated_at: new Date().toISOString() }, { onConflict: 'id' }).select().single(); if (error) throw error; profile = data; }
     else { profile = updated; saveDemo(); }
     $('#hello-name').textContent = display_name; $('#side-name').textContent = display_name; $('#side-avatar').textContent = initials(display_name); $('#top-avatar').textContent = initials(display_name); $('#profile-display-preview').textContent = display_name; $('#profile-avatar-large').textContent = initials(display_name); updateShareLink(); showToast('บันทึกโปรไฟล์แล้ว');
   } catch (err) { showToast(err.message?.includes('duplicate') ? 'ชื่อผู้ใช้นี้มีคนใช้แล้ว' : 'บันทึกไม่สำเร็จ: ' + err.message); }
@@ -311,7 +320,7 @@ async function saveProfile() {
 async function saveSharing() {
   const updated = { ...(profile || {}), public_enabled: $('#public-enabled').checked, public_show_income: $('#public-income').checked, public_show_expense: $('#public-expense').checked, public_show_work: $('#public-work').checked };
   try {
-    if (!demoMode) { const { data, error } = await supabase.from('profiles').upsert({ id: user.id, ...updated, updated_at: new Date().toISOString() }, { onConflict: 'id' }).select().single(); if (error) throw error; profile = data; }
+    if (!demoMode) { await ensureAuthenticated(); const { data, error } = await supabase.from('profiles').upsert({ id: user.id, ...updated, updated_at: new Date().toISOString() }, { onConflict: 'id' }).select().single(); if (error) throw error; profile = data; }
     else { profile = updated; saveDemo(); }
     updateShareLink(); showToast('บันทึกการตั้งค่าการแชร์แล้ว');
   } catch (err) { showToast('บันทึกไม่สำเร็จ: ' + err.message); }
