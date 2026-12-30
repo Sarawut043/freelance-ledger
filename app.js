@@ -199,7 +199,23 @@ function updateShareLink() {
   if (!username) { $('#share-url').value = 'ตั้งชื่อผู้ใช้เพื่อสร้างลิงก์'; return; }
   const u = new URL(location.href); u.searchParams.set('u', username.toLowerCase()); $('#share-url').value = u.toString();
 }
-function fillSettings() { $('#settings-email').textContent = user?.email || '—'; }
+function fillSettings() {
+  $('#settings-email').textContent = user?.email || '—';
+  const fields = {'biz-name':'business_name','biz-tax-id':'business_tax_id','biz-address':'business_address','biz-branch':'business_branch','biz-phone':'business_phone','biz-email':'business_email'};
+  for (const [id,key] of Object.entries(fields)) if ($('#'+id)) $('#'+id).value = profile?.[key] || (key==='business_email' ? user?.email || '' : '');
+  if ($('#biz-vat')) $('#biz-vat').checked = Boolean(profile?.vat_registered);
+}
+async function saveBusinessSettings(event) {
+  event.preventDefault();
+  const taxId = $('#biz-tax-id').value.trim();
+  if (taxId && !/^\d{13}$/.test(taxId)) { showToast('เลขประจำตัวผู้เสียภาษีต้องมี 13 หลัก'); return; }
+  const updated = {...(profile||{}), business_name:$('#biz-name').value.trim(), business_tax_id:taxId, business_address:$('#biz-address').value.trim(), business_branch:$('#biz-branch').value.trim(), business_phone:$('#biz-phone').value.trim(), business_email:$('#biz-email').value.trim(), vat_registered:$('#biz-vat').checked};
+  try {
+    if (!demoMode) { const {data,error}=await supabase.from('profiles').upsert({id:user.id,...updated,updated_at:new Date().toISOString()},{onConflict:'id'}).select().single(); if(error) throw error; profile=data; }
+    else { profile=updated; saveDemo(); }
+    showToast('บันทึกข้อมูลผู้ออกเอกสารแล้ว');
+  } catch(err) { showToast('บันทึกไม่สำเร็จ: '+err.message); }
+}
 function populateCategories(kind) { $('#entry-category').innerHTML = categories[kind].map(c => `<option>${escapeHtml(c)}</option>`).join(''); }
 function openEntryModal(kind = 'income') {
   editingEntryId = null; $('#entry-form').reset(); $('#entry-date').value = today(); $('#entry-file').value = ''; $('#file-name').textContent = 'ยังไม่ได้เลือกไฟล์';
