@@ -24,14 +24,19 @@ jobs:
         run: |
           unzip -o freelance-flow-github-pages.zip -d public
           test -f public/index.html
-      - name: Publish source files to repository root
+      - name: Publish source files and preserve Supabase configuration
         run: |
           cp -a public/. .
           rm -rf public
+          cat > config.js <<'EOF'
+          // Supabase browser configuration. Publishable key is intended for browser use.
+          export const SUPABASE_URL = 'https://gudojehzgqekwuxayyak.supabase.co';
+          export const SUPABASE_ANON_KEY = 'sb_publishable_TYmxYKu_GW04AMx8IY5gLw_eKIMwPbx';
+          EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html app.js styles.css config.js config.example.js README.md .gitignore .nojekyll supabase/schema.sql
-          git diff --cached --quiet || (git commit -m "Publish Freelance Ledger source files" && git push)
+          git diff --cached --quiet || (git commit -m "Publish Freelance Ledger source files with Supabase config" && git push)
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
