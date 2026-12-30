@@ -268,6 +268,7 @@ function showDetail(e) {
 }
 async function openAttachedFile(e) {
   if (demoMode) { showToast('ตัวอย่างนี้ไม่มีไฟล์แนบจริง'); return; }
+  await ensureAuthenticated();
   const { data, error } = await supabase.storage.from('receipts').createSignedUrl(e.receipt_path, 60);
   if (error) { showToast('เปิดไฟล์ไม่สำเร็จ: ' + error.message); return; }
   window.open(data.signedUrl, '_blank', 'noopener');
@@ -302,7 +303,7 @@ async function deleteEntry(id) {
   if (!confirm(`ต้องการลบรายการ “${entry.title}” ใช่หรือไม่?`)) return;
   try {
     if (demoMode) { entries = entries.filter(e => e.id !== id); saveDemo(); }
-    else { const { error } = await supabase.from('ledger_entries').delete().eq('id', id).eq('user_id', user.id); if (error) throw error; await refreshEntries(); }
+    else { await ensureAuthenticated(); const { error } = await supabase.from('ledger_entries').delete().eq('id', id).eq('user_id', user.id); if (error) throw error; await refreshEntries(); }
     showToast('ลบรายการแล้ว'); renderDashboard(); if (currentPage === 'transactions') renderTransactions(); if (currentPage === 'archive') renderArchive(); if (currentPage === 'works') renderWorks();
   } catch (err) { showToast('ลบไม่สำเร็จ: ' + err.message); }
 }
