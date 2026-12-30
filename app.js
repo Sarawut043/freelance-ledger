@@ -441,8 +441,24 @@ async function init() {
   if (shareUsername) { await fetchPublicProfile(shareUsername); return; }
   if (!hasConfig) { showAuth(); $('#auth-note').textContent = 'ยังไม่ได้เชื่อม Supabase · เลือก “ลองดูตัวอย่างก่อน” เพื่อทดลองหน้าจอและฟังก์ชัน'; $('#auth-submit').disabled = true; return; }
   $('#demo-enter').textContent = 'ลองดูตัวอย่างก่อน ↗';
-  supabase.auth.onAuthStateChange(async (_event, session) => {
-    if (session?.user && !user) { try { await loadUserData(session.user); } catch (err) { setAuthMessage('โหลดข้อมูลไม่สำเร็จ: ' + err.message); } }
+  // Keep the auth callback synchronous. Supabase auth callbacks must not await
+  // database requests while the auth lock is held.
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_OUT') {
+      if (!demoMode) { user = null; profile = null; entries = []; showAuth(); }
+      return;
+    }
+    if (session?.user && (!user || user.id !== session.user.id)) {
+      const authUser = session.user;
+      setTimeout(() => {
+        if (!user || user.id !== authUser.id) {
+          loadUserData(authUser).catch(err => {
+            user = null; profile = null; entries = [];
+            showAuth(); setAuthMessage('โหลดข้อมูลไม่สำเร็จ: ' + err.message);
+          });
+        }
+      }, 0);
+    }
   });
   const { data: { session }, error } = await supabase.auth.getSession();
   if (error) { showAuth(); setAuthMessage(error.message); return; }
