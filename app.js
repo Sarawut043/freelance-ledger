@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+const SUPABASE_URL = 'https://gudojehzgqekwuxayyak.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_TYmxYKu_GW04AMx8IY5gLw_eKIMwPbx';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
