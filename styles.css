@@ -104,3 +104,8 @@ img, canvas, svg, video { max-width:100%; }
 /* Make tax-invoice action clearly visible */
 .table-tax-action{width:auto!important;min-width:78px;padding:0 9px!important;font-size:10px!important;font-weight:600;white-space:nowrap;color:#7658cd!important;background:#f7f3ff!important;border-color:#e5dcfb!important}
 .table-tax-action:hover{background:#eee8ff!important}
+
+/* Clickable workspace and account controls */
+.workspace-chip{width:100%;border:1px solid var(--line);font:inherit;text-align:left;cursor:pointer;background:var(--surface);color:var(--text);transition:.18s}
+.workspace-chip:hover,.user-mini:hover{background:var(--surface-2);border-color:var(--accent)}
+.user-mini{cursor:pointer}
