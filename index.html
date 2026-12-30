@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261230f" />
+  <link rel="stylesheet" href="./styles.css?v=20261230g" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -49,7 +49,7 @@
     <section id="app-shell" class="app-shell hidden">
       <aside class="sidebar" id="sidebar">
         <div class="side-top"><div class="brand"><span class="brand-mark">✦</span><span>freelance<span class="brand-soft">flow</span></span></div><button class="icon-btn mobile-close" id="close-sidebar" aria-label="ปิดเมนู">×</button></div>
-        <div class="workspace-chip"><div class="workspace-avatar">F</div><div><b>My workspace</b><small>พื้นที่ทำงานส่วนตัว</small></div><span class="chevron">⌄</span></div>
+        <button class="workspace-chip" id="workspace-switcher" type="button" title="จัดการพื้นที่ทำงาน"><div class="workspace-avatar">F</div><div><b>My workspace</b><small>พื้นที่ทำงานส่วนตัว</small></div><span class="chevron">⌄</span></button>
         <div class="nav-label">WORKSPACE</div>
         <nav class="side-nav">
           <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> ภาพรวม <kbd>⌘ 1</kbd></button>
@@ -111,6 +111,6 @@
   <div class="modal-backdrop hidden" id="detail-modal"><div class="modal-card detail-card"><div class="modal-head"><div><span class="eyebrow purple">TRANSACTION DETAIL</span><h2>รายละเอียดรายการ</h2></div><button class="icon-btn modal-close" data-close="detail-modal">×</button></div><div id="detail-content"></div></div></div>
 
   <div class="toast" id="toast"></div>
-  <script type="module" src="./app.js?v=20261230g"></script>
+  <script type="module" src="./app.js?v=20261230h"></script>
 </body>
 </html>
