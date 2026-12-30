@@ -100,3 +100,7 @@ img, canvas, svg, video { max-width:100%; }
 .table-title small{margin-top:3px;color:var(--muted);font-size:11px}
 .table-actions{display:flex;gap:5px;align-items:center;white-space:nowrap}
 @media(max-width:640px){.column-preferences{gap:10px}.column-preferences small{width:100%;margin-left:0}.table-panel .table-scroll{overflow-x:auto}.table-panel table{min-width:470px}}
+
+/* Make tax-invoice action clearly visible */
+.table-tax-action{width:auto!important;min-width:78px;padding:0 9px!important;font-size:10px!important;font-weight:600;white-space:nowrap;color:#7658cd!important;background:#f7f3ff!important;border-color:#e5dcfb!important}
+.table-tax-action:hover{background:#eee8ff!important}
