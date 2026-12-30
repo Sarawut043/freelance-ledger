@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f1ff" />
+  <meta name="description" content="Freelance Flow — จัดการรายรับ รายจ่าย งาน และใบเสร็จของฟรีแลนซ์ในที่เดียว" />
+  <title>Freelance Flow — เงินและงานของคุณในที่เดียว</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <section id="auth-screen" class="auth-screen">
+      <div class="auth-art">
+        <div class="auth-orb orb-a"></div><div class="auth-orb orb-b"></div>
+        <div class="auth-copy">
+          <div class="brand brand-light"><span class="brand-mark">✦</span><span>freelance<span class="brand-soft">flow</span></span></div>
+          <p class="eyebrow">YOUR WORK. YOUR MONEY. YOUR FLOW.</p>
+          <h1>ทุกงานที่ทำ<br/>ทุกบาทที่ได้<br/><em>จัดการได้ในที่เดียว</em></h1>
+          <p class="auth-lead">พื้นที่จัดการเงินและผลงานสำหรับฟรีแลนซ์ ให้ทุกวันทำงานเป็นเรื่องง่ายและเป็นระบบ</p>
+          <div class="auth-mini-stats"><div><b>01</b><span>รายรับ–รายจ่าย</span></div><div><b>02</b><span>คลังใบเสร็จ</span></div><div><b>03</b><span>โปรไฟล์ผลงาน</span></div></div>
+        </div>
+        <div class="auth-glass-card"><span class="glass-spark">✧</span><small>THIS MONTH</small><strong>฿48,500</strong><span class="glass-caption">รายรับจากงานทั้งหมด</span><div class="fake-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-mobile-brand brand"><span class="brand-mark">✦</span><span>freelance<span class="brand-soft">flow</span></span></div>
+        <div class="auth-box">
+          <div class="auth-heading"><span class="eyebrow purple">WELCOME TO YOUR SPACE</span><h2 id="auth-title">กลับมาอีกครั้ง ✨</h2><p id="auth-subtitle">เข้าสู่ระบบเพื่อดูภาพรวมงานและการเงินของคุณ</p></div>
+          <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">เข้าสู่ระบบ</button><button class="auth-tab" data-auth-tab="signup">สมัครสมาชิก</button></div>
+          <form id="auth-form">
+            <label class="field-label">อีเมล<input id="auth-email" type="email" placeholder="you@example.com" required autocomplete="email" /></label>
+            <label class="field-label">รหัสผ่าน<input id="auth-password" type="password" placeholder="อย่างน้อย 6 ตัวอักษร" required minlength="6" autocomplete="current-password" /></label>
+            <label id="auth-name-wrap" class="field-label hidden">ชื่อที่แสดง<input id="auth-name" type="text" placeholder="ชื่อของคุณ" /></label>
+            <button class="btn btn-primary btn-wide" type="submit" id="auth-submit">เข้าสู่ระบบ <span>→</span></button>
+          </form>
+          <button id="demo-enter" class="btn btn-soft btn-wide">ลองดูตัวอย่างก่อน <span>↗</span></button>
+          <p id="auth-note" class="auth-note">ข้อมูลของคุณจะถูกแยกเก็บเป็นส่วนตัวตามบัญชีที่เข้าสู่ระบบ</p>
+          <p id="auth-message" class="form-message"></p>
+        </div>
+        <div class="auth-footer">© 2026 Freelance Flow · Made for independent creators</div>
+      </div>
+    </section>
+
+    <section id="app-shell" class="app-shell hidden">
+      <aside class="sidebar" id="sidebar">
+        <div class="side-top"><div class="brand"><span class="brand-mark">✦</span><span>freelance<span class="brand-soft">flow</span></span></div><button class="icon-btn mobile-close" id="close-sidebar" aria-label="ปิดเมนู">×</button></div>
+        <div class="workspace-chip"><div class="workspace-avatar">F</div><div><b>My workspace</b><small>พื้นที่ทำงานส่วนตัว</small></div><span class="chevron">⌄</span></div>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="side-nav">
+          <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> ภาพรวม <kbd>⌘ 1</kbd></button>
+          <button class="nav-item" data-page="transactions"><span class="nav-icon">⇄</span> รายรับ–รายจ่าย</button>
+          <button class="nav-item" data-page="archive"><span class="nav-icon">▤</span> คลังใบเสร็จ</button>
+          <button class="nav-item" data-page="works"><span class="nav-icon">✳</span> งานของฉัน</button>
+          <div class="nav-label nav-label-space">SHARE & MANAGE</div>
+          <button class="nav-item" data-page="profile"><span class="nav-icon">◎</span> โปรไฟล์สาธารณะ</button>
+          <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> ตั้งค่า</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="upgrade-card"><div class="upgrade-icon">✦</div><b>จัดการงานให้ไหลลื่น</b><p>บันทึกทุกการเคลื่อนไหว แล้วให้ตัวเลขเล่าเรื่องแทนคุณ</p><span class="upgrade-spark">✧</span></div>
+          <button class="user-mini" id="user-menu"><div class="user-avatar" id="side-avatar">S</div><div class="user-meta"><b id="side-name">Sarawut</b><small id="side-email">your@email.com</small></div><span class="more-dots">•••</span></button>
+        </div>
+      </aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="topbar-left"><button class="icon-btn menu-toggle" id="open-sidebar">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumb-page">ภาพรวม</b></div></div>
+          <div class="topbar-right"><span class="today-pill"><span class="live-dot"></span><span id="today-label">วันพุธที่ 30 ธันวาคม 2569</span></span><button class="icon-btn notification-btn" title="แจ้งเตือน">♧<i></i></button><button class="top-avatar" id="top-avatar">S</button></div>
+        </header>
+
+        <div id="demo-banner" class="demo-banner hidden"><span>✦</span><div><b>โหมดตัวอย่าง</b><small>ข้อมูลนี้เก็บไว้ในอุปกรณ์นี้เท่านั้น · เชื่อม Supabase เพื่อเปิดใช้บัญชีจริงและแชร์ข้อมูล</small></div><button id="demo-exit">ออกจากตัวอย่าง</button></div>
+
+        <section class="page-content" id="page-dashboard">
+          <div class="page-heading"><div><span class="eyebrow purple">WEDNESDAY · YOUR WORKSPACE</span><h1>สวัสดี, <span id="hello-name">คุณ</span> <span class="wave">✦</span></h1><p>นี่คือภาพรวมการเงินและงานของคุณในตอนนี้</p></div><button class="btn btn-primary" id="quick-add"><span class="plus">＋</span> เพิ่มรายการใหม่</button></div>
+          <div class="dashboard-filter"><div><button class="filter-pill active" data-period="month">เดือนนี้</button><button class="filter-pill" data-period="day">วันนี้</button><button class="filter-pill" data-period="year">ปีนี้</button></div><span class="period-caption" id="period-caption">ภาพรวมประจำเดือน</span></div>
+          <div class="stat-grid">
+            <article class="stat-card stat-income glass-card"><div class="stat-top"><span class="stat-icon income-icon">↗</span><span class="stat-tag">รายรับทั้งหมด</span><span class="stat-menu">•••</span></div><div class="stat-value" id="stat-income">฿0.00</div><div class="stat-bottom"><span class="trend-up">↗ <b id="income-count">0</b> รายการ</span><span class="stat-muted">ในช่วงเวลานี้</span></div><div class="stat-decoration income-decoration"></div></article>
+            <article class="stat-card stat-expense glass-card"><div class="stat-top"><span class="stat-icon expense-icon">↘</span><span class="stat-tag">รายจ่ายทั้งหมด</span><span class="stat-menu">•••</span></div><div class="stat-value" id="stat-expense">฿0.00</div><div class="stat-bottom"><span class="trend-down">↘ <b id="expense-count">0</b> รายการ</span><span class="stat-muted">ในช่วงเวลานี้</span></div><div class="stat-decoration expense-decoration"></div></article>
+            <article class="stat-card stat-balance glass-card"><div class="stat-top"><span class="stat-icon balance-icon">◈</span><span class="stat-tag">คงเหลือสุทธิ</span><span class="stat-menu">•••</span></div><div class="stat-value" id="stat-balance">฿0.00</div><div class="stat-bottom"><span class="balance-note">รายรับ − รายจ่าย</span><span class="stat-muted">ในช่วงเวลานี้</span></div><div class="stat-decoration balance-decoration"></div></article>
+            <article class="stat-card stat-work glass-card"><div class="stat-top"><span class="stat-icon work-icon">✳</span><span class="stat-tag">งานที่บันทึก</span><span class="stat-menu">•••</span></div><div class="stat-value" id="stat-work">0 <small>งาน</small></div><div class="stat-bottom"><span class="work-note">✦ โปรเจกต์ที่มีรายรับ</span><span class="stat-muted">ในช่วงเวลานี้</span></div><div class="stat-decoration work-decoration"></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><span class="eyebrow">FINANCIAL OVERVIEW</span><h3>กระแสเงินสด</h3><p>เปรียบเทียบรายรับและรายจ่ายของคุณ</p></div><div class="chart-legend"><span><i class="legend-dot income-dot"></i> รายรับ</span><span><i class="legend-dot expense-dot"></i> รายจ่าย</span></div></div><div class="chart-wrap"><canvas id="cashflow-chart"></canvas></div></article>
+            <article class="panel category-panel"><div class="panel-heading"><div><span class="eyebrow">SPENDING BREAKDOWN</span><h3>หมวดรายจ่าย</h3><p>รายการที่ใช้จ่ายมากที่สุด</p></div><button class="text-link" data-goto="transactions">ดูทั้งหมด ↗</button></div><div class="donut-wrap"><canvas id="category-chart"></canvas><div class="donut-center"><b id="donut-total">฿0</b><small>รายจ่าย</small></div></div><div id="category-legend" class="category-legend"></div></article>
+          </div>
+          <div class="bottom-grid"><article class="panel activity-panel"><div class="panel-heading"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>รายการล่าสุด</h3></div><button class="text-link" data-goto="transactions">ดูรายการทั้งหมด ↗</button></div><div id="recent-list" class="recent-list"></div></article><article class="panel work-summary-panel"><div class="panel-heading"><div><span class="eyebrow">YOUR PROJECTS</span><h3>งานล่าสุด</h3></div><button class="text-link" data-goto="works">ดูทั้งหมด ↗</button></div><div id="recent-works" class="work-summary-list"></div></article></div>
+        </section>
+
+        <section class="page-content hidden" id="page-transactions"><div class="page-heading"><div><span class="eyebrow purple">MONEY TRACKER</span><h1>รายรับ–รายจ่าย</h1><p>บันทึกทุกบาทให้เห็นภาพการเงินชัดขึ้น</p></div><button class="btn btn-primary" id="transaction-add"><span class="plus">＋</span> เพิ่มรายการใหม่</button></div><div class="toolbar"><div class="search-box">⌕<input id="transaction-search" placeholder="ค้นหารายการ, ลูกค้า, หมวดหมู่..." /></div><div class="toolbar-right"><select id="transaction-kind"><option value="all">ทุกประเภท</option><option value="income">รายรับ</option><option value="expense">รายจ่าย</option></select><select id="transaction-sort"><option value="newest">ใหม่ที่สุด</option><option value="oldest">เก่าที่สุด</option><option value="high">ยอดสูงสุด</option><option value="low">ยอดต่ำสุด</option></select></div></div><article class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>รายการ</th><th>หมวดหมู่</th><th>วันที่</th><th>ลูกค้า / ร้านค้า</th><th>จำนวนเงิน</th><th></th></tr></thead><tbody id="transaction-table"></tbody></table></div><div id="transaction-empty" class="empty-state hidden"><span>⌕</span><b>ไม่พบรายการ</b><p>ลองเปลี่ยนคำค้นหาหรือเพิ่มรายการใหม่</p></div></article></section>
+
+        <section class="page-content hidden" id="page-archive"><div class="page-heading"><div><span class="eyebrow purple">DOCUMENT VAULT</span><h1>คลังใบเสร็จ</h1><p>รวมสลิป ใบเสร็จ และเอกสารประกอบการเงินไว้ในที่เดียว</p></div><button class="btn btn-soft" id="archive-add">＋ เพิ่มรายการพร้อมไฟล์</button></div><div class="archive-intro"><div class="archive-icon">▤</div><div><b>เอกสารทุกใบอยู่ในที่เดียว</b><p>เปิดดูเอกสารที่แนบไว้ หรือออกใบเสร็จจากรายการรายรับได้ทันที</p></div><span class="archive-count" id="archive-count">0 ไฟล์</span></div><div class="archive-grid" id="archive-grid"></div><div id="archive-empty" class="empty-state hidden"><span>▤</span><b>ยังไม่มีเอกสารในคลัง</b><p>แนบสลิปหรือใบเสร็จตอนเพิ่มรายการ หรือออกใบเสร็จจากรายการรายรับ</p></div></section>
+
+        <section class="page-content hidden" id="page-works"><div class="page-heading"><div><span class="eyebrow purple">PROJECT JOURNAL</span><h1>งานของฉัน</h1><p>รวมผลงาน ลูกค้า และรายได้จากโปรเจกต์ที่คุณทำ</p></div><button class="btn btn-primary" id="work-add">＋ บันทึกรายรับจากงาน</button></div><div class="work-metrics"><div class="work-metric"><small>จำนวนโปรเจกต์</small><b id="work-total">0</b></div><div class="work-metric"><small>ลูกค้าที่ร่วมงาน</small><b id="client-total">0</b></div><div class="work-metric"><small>รายรับจากงานทั้งหมด</small><b id="work-income">฿0</b></div></div><div class="work-filters"><div class="search-box">⌕<input id="work-search" placeholder="ค้นหาชื่องานหรือลูกค้า..." /></div><select id="work-period"><option value="all">ทุกปี</option></select></div><div id="works-grid" class="works-grid"></div><div id="works-empty" class="empty-state hidden"><span>✳</span><b>ยังไม่มีผลงานที่บันทึก</b><p>เพิ่มรายการรายรับและใส่ชื่อโปรเจกต์ เพื่อเริ่มสร้างประวัติผลงาน</p></div></section>
+
+        <section class="page-content hidden" id="page-profile"><div class="page-heading"><div><span class="eyebrow purple">PUBLIC PORTFOLIO</span><h1>โปรไฟล์สาธารณะ</h1><p>แชร์ภาพรวมผลงานและสถิติการเงินให้ลูกค้าหรือคนที่สนใจ</p></div><button class="btn btn-soft" id="preview-profile">ดูตัวอย่างโปรไฟล์ ↗</button></div><div class="profile-layout"><article class="panel profile-edit-panel"><div class="panel-heading"><div><span class="eyebrow">PROFILE DETAILS</span><h3>ข้อมูลโปรไฟล์</h3><p>ข้อมูลพื้นฐานที่จะแสดงบนหน้าโปรไฟล์</p></div></div><form id="profile-form" class="profile-form"><div class="profile-avatar-row"><div class="profile-avatar-large" id="profile-avatar-large">S</div><div><b id="profile-display-preview">Your Name</b><small>Freelancer profile</small></div></div><label class="field-label">ชื่อที่แสดง<input id="profile-display" type="text" placeholder="ชื่อของคุณ" required /></label><label class="field-label">ชื่อผู้ใช้ / URL โปรไฟล์<div class="username-input"><span>@</span><input id="profile-username" type="text" placeholder="yourname" pattern="[a-zA-Z0-9_-]{3,24}" minlength="3" maxlength="24" required /></div><small>ใช้ตัวอักษรภาษาอังกฤษ ตัวเลข _ หรือ - จำนวน 3–24 ตัว</small></label><label class="field-label">แนะนำตัว<textarea id="profile-bio" rows="3" placeholder="เล่าเกี่ยวกับตัวคุณและงานที่รับทำ..."></textarea></label><button class="btn btn-primary" type="submit">บันทึกโปรไฟล์</button></form></article><article class="panel share-settings-panel"><div class="panel-heading"><div><span class="eyebrow">PRIVACY CONTROL</span><h3>ตั้งค่าการเปิดเผยข้อมูล</h3><p>เลือกได้ว่าต้องการให้คนอื่นเห็นข้อมูลใดบ้าง</p></div></div><div class="share-switch-row"><div><b>เปิดใช้งานโปรไฟล์สาธารณะ</b><small>ใครมีลิงก์ก็สามารถเข้าดูได้</small></div><label class="switch"><input id="public-enabled" type="checkbox"/><span></span></label></div><div class="share-options"><label class="check-row"><span><b>แสดงรายรับ</b><small>ยอดรวมรายรับและแนวโน้มตามช่วงเวลา</small></span><input id="public-income" type="checkbox" checked /></label><label class="check-row"><span><b>แสดงรายจ่าย</b><small>ยอดรวมรายจ่ายและแนวโน้มตามช่วงเวลา</small></span><input id="public-expense" type="checkbox" /></label><label class="check-row"><span><b>แสดงประวัติงาน</b><small>ชื่องาน วันที่ และชื่อลูกค้า (ถ้ามี)</small></span><input id="public-work" type="checkbox" checked /></label></div><div class="share-link-box"><small>ลิงก์โปรไฟล์ของคุณ</small><div><input id="share-url" readonly value="ตั้งชื่อผู้ใช้เพื่อสร้างลิงก์"/><button class="icon-btn" id="copy-share" title="คัดลอกลิงก์">▣</button></div><button class="btn btn-primary btn-wide" id="save-sharing">บันทึกการตั้งค่าแชร์</button></div><p class="privacy-hint">🔒 รายการธุรกรรมแต่ละครั้ง สลิป และไฟล์แนบจะไม่ถูกเปิดเผยต่อสาธารณะ</p></article></div><div class="public-preview-hint"><span>✧</span><div><b>แชร์เฉพาะสิ่งที่คุณต้องการ</b><p>ยอดรวมจะคำนวณจากข้อมูลที่คุณบันทึกไว้ แต่ไม่มีใครเข้าถึงบัญชีหรือคลังเอกสารของคุณได้</p></div></div></section>
+
+        <section class="page-content hidden" id="page-settings"><div class="page-heading"><div><span class="eyebrow purple">PREFERENCES</span><h1>ตั้งค่า</h1><p>จัดการบัญชีและการตั้งค่าการใช้งาน</p></div></div><div class="settings-grid"><article class="panel settings-card"><div class="settings-icon">◎</div><div><h3>บัญชีผู้ใช้</h3><p id="settings-email">—</p><small>บัญชีที่ใช้เข้าสู่ระบบและบันทึกข้อมูลของคุณ</small></div></article><article class="panel settings-card"><div class="settings-icon">฿</div><div><h3>สกุลเงิน</h3><p>บาทไทย (THB · ฿)</p><small>รูปแบบจำนวนเงินที่แสดงบนแดชบอร์ดและใบเสร็จ</small></div></article><article class="panel settings-card"><div class="settings-icon">▤</div><div><h3>คลังเอกสาร</h3><p>ไฟล์ส่วนตัว</p><small>ไฟล์ใบเสร็จถูกจำกัดการเข้าถึงตามบัญชีผู้ใช้</small></div></article><article class="panel settings-card"><div class="settings-icon">↗</div><div><h3>ส่งออกข้อมูล</h3><p>ดาวน์โหลดรายการเป็น CSV</p><small>สำรองประวัติรายรับ–รายจ่ายของคุณ</small><button class="text-link" id="export-csv">ดาวน์โหลด CSV ↗</button></div></article></div><div class="logout-row"><div><b>ออกจากระบบ</b><p>ออกจากพื้นที่ทำงานบนอุปกรณ์นี้</p></div><button class="btn btn-danger-soft" id="logout">ออกจากระบบ</button></div></section>
+
+        <section class="public-page hidden" id="public-page"><div class="public-top"><div class="brand"><span class="brand-mark">✦</span><span>freelance<span class="brand-soft">flow</span></span></div><span class="public-badge">PUBLIC PROFILE</span></div><div id="public-profile-content"></div><div class="public-footer">Powered by <b>Freelance Flow</b> · A little space for independent creators</div></section>
+      </main>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="entry-modal"><div class="modal-card"><div class="modal-head"><div><span class="eyebrow purple">NEW TRANSACTION</span><h2 id="entry-modal-title">เพิ่มรายการใหม่</h2></div><button class="icon-btn modal-close" data-close="entry-modal">×</button></div><form id="entry-form"><div class="kind-toggle"><label><input type="radio" name="kind" value="income" checked/><span>↗ รายรับ</span></label><label><input type="radio" name="kind" value="expense"/><span>↘ รายจ่าย</span></label></div><div class="form-grid"><label class="field-label full-field">ชื่อรายการ<input id="entry-title" required placeholder="เช่น ออกแบบเว็บไซต์ / ค่าเดินทาง" /></label><label class="field-label">จำนวนเงิน (บาท)<input id="entry-amount" type="number" min="0.01" step="0.01" required placeholder="0.00" /></label><label class="field-label">หมวดหมู่<select id="entry-category" required></select></label><label class="field-label">วันที่<input id="entry-date" type="date" required /></label><label class="field-label">ช่องทางชำระเงิน<select id="entry-method"><option>โอนเงิน</option><option>เงินสด</option><option>บัตรเครดิต / เดบิต</option><option>PromptPay</option><option>อื่น ๆ</option></select></label><label class="field-label">ลูกค้า / ร้านค้า<input id="entry-client" placeholder="ชื่อผู้ว่าจ้างหรือร้านค้า" /></label><label class="field-label">ชื่อโปรเจกต์ / งาน<input id="entry-project" placeholder="เช่น ออกแบบโลโก้แบรนด์ ABC" /></label><label class="field-label full-field">บันทึกเพิ่มเติม<textarea id="entry-notes" rows="2" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"></textarea></label><label class="field-label full-field">แนบสลิป / ใบเสร็จ <span class="optional">ไม่บังคับ</span><span class="file-drop"><input id="entry-file" type="file" accept="image/*,.pdf"/><span class="file-symbol">＋</span><b>เลือกไฟล์หรือลากมาวาง</b><small>รองรับ PDF, JPG, PNG (ไม่เกิน 10 MB)</small><em id="file-name">ยังไม่ได้เลือกไฟล์</em></span></label></div><div class="modal-actions"><button type="button" class="btn btn-soft" data-close="entry-modal">ยกเลิก</button><button type="submit" class="btn btn-primary" id="entry-submit">บันทึกรายการ</button></div><p id="entry-message" class="form-message"></p></form></div></div>
+
+  <div class="modal-backdrop hidden" id="detail-modal"><div class="modal-card detail-card"><div class="modal-head"><div><span class="eyebrow purple">TRANSACTION DETAIL</span><h2>รายละเอียดรายการ</h2></div><button class="icon-btn modal-close" data-close="detail-modal">×</button></div><div id="detail-content"></div></div></div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
