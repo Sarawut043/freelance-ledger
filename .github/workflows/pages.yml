@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -18,84 +18,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout current source
         uses: actions/checkout@v4
-      - name: Extract website files
+      - name: Verify website source files
         run: |
-          unzip -o freelance-flow-github-pages.zip -d public
-          test -f public/index.html
-      - name: Apply runtime config and responsive fixes
-        run: |
-          cp -a public/. .
-          rm -rf public
-          cat > config.js <<'EOF'
-          export const SUPABASE_URL = 'https://gudojehzgqekwuxayyak.supabase.co';
-          export const SUPABASE_ANON_KEY = 'sb_publishable_TYmxYKu_GW04AMx8IY5gLw_eKIMwPbx';
-          EOF
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('app.js')
-          s = p.read_text()
-          s = s.replace("import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';", "const SUPABASE_URL = 'https://gudojehzgqekwuxayyak.supabase.co';\nconst SUPABASE_ANON_KEY = 'sb_publishable_TYmxYKu_GW04AMx8IY5gLw_eKIMwPbx';")
-          p.write_text(s)
-          p = Path('index.html')
-          s = p.read_text().replace('<script type="module" src="./app.js"></script>', '<script type="module" src="./app.js?v=20261230b"></script>')
-          p.write_text(s)
-          with Path('styles.css').open('a') as f:
-              f.write("""
-          /* Responsive refinements: phones, tablets, split-screen and desktop */
-          html, body { width:100%; min-width:0; }
-          body { overflow-x:hidden; }
-          img, canvas, svg, video { max-width:100%; }
-          .auth-screen, .auth-panel, .auth-box, .main-area, .page-content { min-width:0; }
-          .auth-panel { padding-left:clamp(16px,4vw,48px); padding-right:clamp(16px,4vw,48px); }
-          .auth-box { width:min(100%, 430px); }
-          .field-label input, .field-label select, .field-label textarea { min-width:0; max-width:100%; }
-          .btn { min-height:44px; touch-action:manipulation; }
-          @media (max-width:900px) {
-            .auth-screen { display:block; min-height:100svh; }
-            .auth-art { display:none !important; }
-            .auth-panel { min-height:100svh; width:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:32px 22px 54px; }
-            .auth-mobile-brand { display:flex; margin:0 auto 28px; justify-content:center; }
-            .auth-box { width:min(100%, 440px); margin:0 auto; }
-            .auth-heading h2 { font-size:clamp(23px,5vw,30px); }
-            .auth-tabs { margin:22px 0 20px; }
-            .auth-footer { position:static; margin-top:28px; text-align:center; }
-            .main-area { width:100%; }
-          }
-          @media (max-width:640px) {
-            .auth-panel { padding:24px 18px 32px; justify-content:flex-start; }
-            .auth-mobile-brand { margin-bottom:24px; }
-            .auth-box { width:100%; max-width:440px; }
-            .auth-heading h2 { font-size:24px; }
-            .auth-heading p { font-size:12px; }
-            .auth-tabs { width:100%; }
-            .field-label { font-size:13px; }
-            .field-label input { height:48px; font-size:16px; }
-            .auth-box form .btn, .auth-box > .btn { min-height:48px; }
-            .auth-note { font-size:10px; margin-top:16px; }
-            .form-message { overflow-wrap:anywhere; }
-            .page-content { padding-left:12px; padding-right:12px; }
-            .stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-            .dashboard-grid, .bottom-grid, .profile-layout, .settings-grid { grid-template-columns:minmax(0,1fr); }
-            .toolbar, .work-filters { min-width:0; }
-            .toolbar-right { flex-wrap:wrap; }
-            .toolbar-right select { min-width:0; max-width:100%; }
-            .table-scroll { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-            .modal-backdrop { align-items:flex-end; padding:8px; }
-            .modal-card { width:100%; max-height:92svh; overflow-y:auto; }
-          }
-          @media (min-width:641px) and (max-width:900px) {
-            .page-content { padding:24px 20px 40px; }
-            .stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-            .dashboard-grid, .profile-layout, .settings-grid { grid-template-columns:minmax(0,1fr); }
-          }
-          """)
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html app.js styles.css config.js config.example.js README.md .gitignore .nojekyll supabase/schema.sql
-          git diff --cached --quiet || (git commit -m "Fix Supabase config and responsive layout" && git push)
+          test -f index.html
+          test -f app.js
+          test -f styles.css
+          test -f config.js
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
