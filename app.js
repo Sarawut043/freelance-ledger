@@ -414,7 +414,7 @@ function setupEvents() {
   $$('.modal-backdrop').forEach(backdrop => backdrop.addEventListener('click', e => { if (e.target === backdrop) backdrop.classList.add('hidden'); }));
   $$('.filter-pill').forEach(b => b.addEventListener('click', () => { activePeriod = b.dataset.period; renderDashboard(); }));
   ['transaction-search', 'transaction-kind', 'transaction-sort'].forEach(id => $(`#${id}`).addEventListener('input', renderTransactions));
-  $('[data-column-toggle]').forEach(input => input.addEventListener('change', () => { const index = transactionColumns.indexOf(input.value); if (input.checked && index < 0) transactionColumns.push(input.value); else if (!input.checked && index >= 0) transactionColumns.splice(index, 1); applyTransactionColumns(); }));
+  $$('[data-column-toggle]').forEach(input => input.addEventListener('change', () => { const index = transactionColumns.indexOf(input.value); if (input.checked && index < 0) transactionColumns.push(input.value); else if (!input.checked && index >= 0) transactionColumns.splice(index, 1); applyTransactionColumns(); }));
   ['work-search', 'work-period'].forEach(id => $(`#${id}`).addEventListener('input', renderWorks));
   $('#profile-form').addEventListener('submit', e => { e.preventDefault(); saveProfile(); });
   $('#business-settings-form').addEventListener('submit', saveBusinessSettings); $('#profile-username').addEventListener('input', updateShareLink);
